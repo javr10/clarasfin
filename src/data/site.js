@@ -117,5 +117,58 @@ export const MONETIZATION = {
         badge: "Emprendimiento"
       }
     }
+  },
+  productsEn: {
+    finanzasPro: {
+      id: "finance-pro-en",
+      title: "FinancePro 2026 Master Template (Excel + Google Sheets)",
+      price: "$12 USD",
+      shortPitch: "Track income, 50/30/20 budget, Snowball vs. Avalanche debt payoff, and net worth with an automated dashboard.",
+      ctaText: "Get FinancePro Template",
+      url: "/en/products/#finance-pro-en",
+      checkoutUrl: "" // Paste Payhip/Gumroad EN checkout URL here
+    },
+    freelanceOS: {
+      id: "freelance-os-en",
+      title: "Freelance OS Pro + Offline PDF Invoice & Quote Generator",
+      price: "$19 USD",
+      shortPitch: "Price projects profitably, manage clients & invoices, track tax reserves, and export PDF quotes offline—no subscriptions.",
+      ctaText: "Get Freelance OS Pro",
+      url: "/en/products/#freelance-os-en",
+      checkoutUrl: "" // Paste Payhip/Gumroad EN checkout URL here
+    },
+    bundleCompleto: {
+      id: "complete-bundle-en",
+      title: "Complete Bundle: FinancePro + Freelance OS + PDF Guide",
+      price: "$29 USD",
+      compareAt: "$41 USD",
+      shortPitch: "Includes both Excel/Google Sheets systems, the offline PDF quote/invoice app, and the 2026 Finance & Freelance Pricing Guide.",
+      ctaText: "Get the Complete Bundle",
+      url: "/en/products/#complete-bundle-en",
+      checkoutUrl: "" // Paste Payhip/Gumroad EN checkout URL here
+    }
+  },
+  affiliatesEn: {
+    disclosure: "Disclosure: some recommended links may be affiliate links. If you sign up through them, we may earn a small commission at zero extra cost to you.",
+    partners: {
+      remesas: {
+        name: "Wise Multi-Currency Account",
+        description: "Receive USD, EUR, and GBP client payments with real mid-market exchange rates and low transfer fees.",
+        url: "https://wise.com/",
+        badge: "Global Freelancers"
+      },
+      inversion: {
+        name: "Low-Cost Regulated ETF Brokers",
+        description: "Compare regulated global brokers (such as Interactive Brokers) for long-term low-fee index investing.",
+        url: "https://www.interactivebrokers.com/",
+        badge: "Long-Term Investing"
+      },
+      ecommerce: {
+        name: "Shopify Online Store",
+        description: "Launch an e-commerce store and monitor gross margins, payment fees, and taxes in one place.",
+        url: "https://www.shopify.com/",
+        badge: "E-commerce"
+      }
+    }
   }
 };

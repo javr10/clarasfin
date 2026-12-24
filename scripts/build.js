@@ -8,9 +8,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import { SITE, MONETIZATION, withBase } from "../src/data/site.js";
 import { CALCULATORS, CALCULATOR_MAP } from "../src/data/calculators.js";
+import { CALCULATORS_EN } from "../src/data/calculators-en.js";
 import { REGIONAL_PAGES } from "../src/data/regional-pages.js";
 import { renderLayout, renderAdSlot, escapeHtml } from "../src/templates/layout.js";
 import { renderCalculatorFormFields } from "../src/templates/forms.js";
+import { renderHomePageEn, renderCalculatorPageEn, renderProductsPageEn, renderLegalPageEn } from "../src/templates/pages-en.js";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, "..");
@@ -151,6 +153,12 @@ function renderHomePage() {
       "Calculadoras financieras gratuitas para Latinoamérica y España: interés compuesto, préstamos con prepago, tarifa freelance, margen con IGV/IVA, libertad financiera y presupuesto 50/30/20.",
     canonicalPath: "/",
     currentPath: "/",
+    switchLangHref: "/en/",
+    alternates: [
+      { hreflang: "es", path: "/" },
+      { hreflang: "en", path: "/en/" },
+      { hreflang: "x-default", path: "/" }
+    ],
     jsonLd: [
       {
         "@context": "https://schema.org",
@@ -499,7 +507,14 @@ function buildStaticMetaFiles() {
     "/sobre-nosotros/",
     "/privacidad/",
     "/terminos/",
-    "/contacto/"
+    "/contacto/",
+    "/en/",
+    ...CALCULATORS_EN.map((c) => `/en/calculators/${c.slug}/`),
+    "/en/products/",
+    "/en/about/",
+    "/en/privacy/",
+    "/en/terms/",
+    "/en/contact/"
   ];
 
   const sitemap = `<?xml version="1.0" encoding="UTF-8"?>
@@ -509,8 +524,8 @@ ${urls
     (u) => `  <url>
     <loc>${base}${u}</loc>
     <lastmod>${today}</lastmod>
-    <changefreq>${u === "/" || u.startsWith("/calculadoras/") ? "monthly" : "yearly"}</changefreq>
-    <priority>${u === "/" ? "1.0" : u.startsWith("/calculadoras/") ? "0.9" : "0.6"}</priority>
+    <changefreq>${u === "/" || u === "/en/" || u.includes("/calculadoras/") || u.includes("/calculators/") ? "monthly" : "yearly"}</changefreq>
+    <priority>${u === "/" || u === "/en/" ? "1.0" : u.includes("/calculadoras/") || u.includes("/calculators/") ? "0.9" : "0.6"}</priority>
   </url>`
   )
   .join("\n")}
@@ -518,7 +533,7 @@ ${urls
 `;
   writeOut("sitemap.xml", sitemap);
 
-  // RSS 2.0 Feed para sindicación automática (Pinterest RSS / Buffer / IFTTT)
+  // RSS 2.0 Feed (ES) para sindicación automática
   const feedItems = [
     ...CALCULATORS.map((c) => ({ title: c.title, link: `${base}/calculadoras/${c.slug}/`, desc: c.metaDescription })),
     ...REGIONAL_PAGES.map((r) => ({ title: r.title, link: `${base}/calculadoras/${r.slug}/`, desc: r.metaDescription }))
@@ -544,6 +559,27 @@ ${feedItems
 </rss>
 `;
   writeOut("feed.xml", rssXml);
+
+  // RSS 2.0 Feed (EN) for Pinterest / Buffer / IFTTT auto-syndication
+  const rssEnXml = `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0">
+  <channel>
+    <title>${escapeHtml(SITE.name)} — Free Financial &amp; Freelance Calculators</title>
+    <link>${base}/en/</link>
+    <description>Free financial, freelance pricing, and profit margin calculators.</description>
+    <language>en</language>
+${CALCULATORS_EN.map(
+  (c) => `    <item>
+      <title>${escapeHtml(c.title)}</title>
+      <link>${base}/en/calculators/${c.slug}/</link>
+      <guid>${base}/en/calculators/${c.slug}/</guid>
+      <description>${escapeHtml(c.metaDescription)}</description>
+    </item>`
+).join("\n")}
+  </channel>
+</rss>
+`;
+  writeOut("feed-en.xml", rssEnXml);
 
   writeOut(
     "robots.txt",
@@ -733,8 +769,79 @@ function build() {
     })
   );
 
+  // Sección completa en Inglés (/en/) para mercado global USD
+  writeOut("en/index.html", renderHomePageEn());
+  for (const calcEn of CALCULATORS_EN) {
+    writeOut(`en/calculators/${calcEn.slug}/index.html`, renderCalculatorPageEn(calcEn));
+  }
+  writeOut("en/products/index.html", renderProductsPageEn());
+  writeOut(
+    "en/about/index.html",
+    renderLegalPageEn({
+      slug: "about",
+      esSlug: "sobre-nosotros",
+      title: `About ${SITE.name}`,
+      description: `Learn about the mission and transparent formulas behind ${SITE.name}'s free financial calculators.`,
+      contentHtml: `
+        <p><strong>${escapeHtml(SITE.name)}</strong> builds fast, privacy-first financial, freelance pricing, and profit margin calculators that run 100% locally in your browser without accounts or paywalls.</p>
+        <h2>How we stay free</h2>
+        <p>Our online calculators are supported by optional <a href="/en/products/">downloadable Excel &amp; Google Sheets systems</a>, clearly labeled affiliate recommendations, and unobtrusive display ads.</p>
+      `
+    })
+  );
+  writeOut(
+    "en/privacy/index.html",
+    renderLegalPageEn({
+      slug: "privacy",
+      esSlug: "privacidad",
+      title: "Privacy Policy",
+      description: `Privacy policy and browser-only data processing statement for ${SITE.name}.`,
+      contentHtml: `
+        <p><em>Last updated: ${SITE.year}.</em></p>
+        <h2>1. Local browser calculations</h2>
+        <p>Every salary, loan, tax rate, and investment figure you enter into ${escapeHtml(SITE.name)} is processed strictly inside your browser via JavaScript. We do not collect, store, or sell your personal financial inputs.</p>
+        <h2>2. Local preferences</h2>
+        <p>We use browser <code>localStorage</code> solely to remember your selected currency and light/dark theme preference.</p>
+        <h2>3. Advertising &amp; affiliates</h2>
+        <p>Third-party ad networks (such as Google AdSense) may use cookies per their policies, and clearly marked outbound partner links may earn us a referral commission at no extra cost to you.</p>
+      `
+    })
+  );
+  writeOut(
+    "en/terms/index.html",
+    renderLegalPageEn({
+      slug: "terms",
+      esSlug: "terminos",
+      title: "Terms of Use & Financial Disclaimer",
+      description: `Terms of use and educational disclaimer for ${SITE.name}.`,
+      contentHtml: `
+        <h2>1. Educational purposes only</h2>
+        <p>All calculators, charts, guides, and downloadable templates on ${escapeHtml(SITE.name)} are provided strictly for educational and informational planning. Nothing here constitutes personalized legal, tax, accounting, or investment advice.</p>
+        <h2>2. Template license</h2>
+        <p>Purchased templates grant a lifetime personal and internal business-use license and may not be resold or redistributed publicly.</p>
+      `
+    })
+  );
+  writeOut(
+    "en/contact/index.html",
+    renderLegalPageEn({
+      slug: "contact",
+      esSlug: "contacto",
+      title: "Contact & Template Support",
+      description: `Contact ${SITE.name} for template support, calculator suggestions, or partnerships.`,
+      contentHtml: `
+        <p>Have a question about one of our Excel/Google Sheets kits or want to suggest a new calculator?</p>
+        <div class="panel" style="margin-block: 1.5rem;">
+          <h3>Support Email</h3>
+          <p style="margin-block-end: 0.5rem;">Email us directly at: <strong><a href="mailto:${escapeHtml(SITE.contactEmail)}">${escapeHtml(SITE.contactEmail)}</a></strong></p>
+          <p class="muted" style="margin-block-end: 0; font-size: 0.88rem;">We typically reply within 24–48 business hours.</p>
+        </div>
+      `
+    })
+  );
+
   buildStaticMetaFiles();
-  console.log(`✓ ClarasFin generado con éxito en ${DIST} (${CALCULATORS.length} calculadoras + portada + productos + 4 páginas legales + SEO).`);
+  console.log(`✓ ClarasFin bilingüe generado en ${DIST} (${CALCULATORS.length} ES + ${REGIONAL_PAGES.length} regionales + ${CALCULATORS_EN.length} EN = ${CALCULATORS.length + REGIONAL_PAGES.length + CALCULATORS_EN.length} calculadoras SEO).`);
 }
 
 build();
