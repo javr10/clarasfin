@@ -13,6 +13,7 @@ export const SITE = {
   locale: "es_PE",
   lang: "es",
   contactEmail: "clarasfin@gmail.com",
+  googleSiteVerification: "hMR-4CmDJmvjwDO6w7OrE7vDGyKC-zw9hig5lKeiPV0",
   author: "Equipo ClarasFin",
   year: 2026,
   // Parámetros fiscales de referencia (actualizables en 10 segundos cada año)

@@ -126,6 +126,7 @@ export function renderLayout({
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
+  ${SITE.googleSiteVerification ? `<meta name="google-site-verification" content="${escapeHtml(SITE.googleSiteVerification)}">` : ""}
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
   ${hreflangLinks}
   <meta name="theme-color" content="#0d6e52">
