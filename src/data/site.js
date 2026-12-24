@@ -126,7 +126,7 @@ export const MONETIZATION = {
       shortPitch: "Track income, 50/30/20 budget, Snowball vs. Avalanche debt payoff, and net worth with an automated dashboard.",
       ctaText: "Get FinancePro Template",
       url: "/en/products/#finance-pro-en",
-      checkoutUrl: "" // Paste Payhip/Gumroad EN checkout URL here
+      checkoutUrl: "https://payhip.com/b/NpQZL" // Paste Payhip/Gumroad EN checkout URL here
     },
     freelanceOS: {
       id: "freelance-os-en",
@@ -135,7 +135,7 @@ export const MONETIZATION = {
       shortPitch: "Price projects profitably, manage clients & invoices, track tax reserves, and export PDF quotes offline—no subscriptions.",
       ctaText: "Get Freelance OS Pro",
       url: "/en/products/#freelance-os-en",
-      checkoutUrl: "" // Paste Payhip/Gumroad EN checkout URL here
+      checkoutUrl: "https://payhip.com/b/CuBcV" // Paste Payhip/Gumroad EN checkout URL here
     },
     bundleCompleto: {
       id: "complete-bundle-en",
@@ -145,7 +145,7 @@ export const MONETIZATION = {
       shortPitch: "Includes both Excel/Google Sheets systems, the offline PDF quote/invoice app, and the 2026 Finance & Freelance Pricing Guide.",
       ctaText: "Get the Complete Bundle",
       url: "/en/products/#complete-bundle-en",
-      checkoutUrl: "" // Paste Payhip/Gumroad EN checkout URL here
+      checkoutUrl: "https://payhip.com/b/EMqxL" // Paste Payhip/Gumroad EN checkout URL here
     }
   },
   affiliatesEn: {
