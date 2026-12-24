@@ -1,0 +1,24 @@
+{
+  "name": "clarasfin-web",
+  "version": "1.0.0",
+  "description": "Portal estático multipágina de calculadoras financieras, freelance y de emprendimiento para LATAM y España (SEO + AdSense + Afiliados + Productos Digitales, $0 hosting).",
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.js",
+    "dev": "node scripts/dev-server.js",
+    "test": "node --test tests/*.test.js",
+    "check": "npm run build && npm test"
+  },
+  "keywords": [
+    "calculadoras financieras",
+    "interes compuesto",
+    "tarifa freelance",
+    "prestamos",
+    "margen ganancia",
+    "libertad financiera"
+  ],
+  "license": "MIT",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
